@@ -15,6 +15,7 @@ backend/dist/
 # Logs
 *.log
 npm-debug.log*
+*.bak
 
 # IDE
 .vscode/
