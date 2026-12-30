@@ -55,6 +55,7 @@ import StudentAttendance from './pages/student/StudentAttendance';
 import StudentResults from './pages/student/StudentResults';
 import StudentProfile from './pages/student/StudentProfile';
 import { PrivacyPolicyPage, TermsAndConditionsPage } from './pages/legal/LegalPages';
+import AdmissionEnquiryPage from "./pages/admissions/AdmissionEnquiryPage";
 
 const MainLayout: React.FC = () => {
   const {
@@ -199,6 +200,10 @@ const MainLayout: React.FC = () => {
       // Dashboard
       case 'dashboard':
         return <Dashboard />;
+
+      // Admissions
+      case 'admissions/enquiries':
+        return <AdmissionEnquiryPage />;
 
       // Students
       case 'students/student-list':

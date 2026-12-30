@@ -214,6 +214,13 @@ async function deleteResource(table: ResourceTable, id: string): Promise<void> {
 }
 
 export const backendClient = {
+  request: <T = unknown>(
+    path: string,
+    options: RequestInit = {}
+  ): Promise<T> => {
+    return request<T>(path, options);
+  },
+  
   async getHealth(): Promise<HealthResponse> {
     return request<HealthResponse>('/health');
   },

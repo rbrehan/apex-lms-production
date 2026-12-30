@@ -21,6 +21,7 @@ import notificationRoutes from "./modules/notifications/notifications.routes";
 import expenseRoutes from "./modules/expenses.routes";
 import profileRoutes from "./modules/profile/profile.routes";
 import dashboardRoutes from "./modules/dashboard/dashboard.routes";
+import admissionEnquiryRoutes from "./modules/admission-enquiries.routes";
 
 import timetableRoutes, {
   periodsRouter,
@@ -81,6 +82,7 @@ app.use("/api/notifications", notificationRoutes);
 app.use("/api/expenses", expenseRoutes);
 app.use("/api/profile", profileRoutes);
 app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/admission-enquiries", admissionEnquiryRoutes);
 
 // 404 handler
 app.use((_req, res) => {

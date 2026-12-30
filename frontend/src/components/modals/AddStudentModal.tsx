@@ -4,9 +4,20 @@ import { useApp } from '../../context/AppContext';
 import { backendClient } from '../../api/backendClient';
 import { Button, Modal, Select } from '../ui';
 
+type AddStudentInitialData = {
+  name?: string;
+  parentName?: string;
+  parentPhone?: string;
+  parentEmail?: string;
+  className?: string;
+  referralSource?: string;
+};
+
 type AddStudentModalProps = {
   open: boolean;
   onClose: () => void;
+  initialData?: AddStudentInitialData;
+  onCreated?: (student: any) => Promise<void> | void;
 };
 
 const REFERRAL_SOURCES = [
@@ -59,7 +70,12 @@ function buildInitial(yearPrefix: string) {
   };
 }
 
-export function AddStudentModal({ open, onClose }: AddStudentModalProps) {
+export function AddStudentModal({
+  open,
+  onClose,
+  initialData,
+  onCreated,
+}: AddStudentModalProps) {
   const {
     addStudent,
     academicYear,
@@ -92,11 +108,19 @@ export function AddStudentModal({ open, onClose }: AddStudentModalProps) {
   useEffect(() => {
     if (!open) return;
 
-    setFormData(buildInitial(yearPrefix));
-    setLoginEmail('');
+    setFormData({
+      ...buildInitial(yearPrefix),
+      name: initialData?.name || '',
+      parentName: initialData?.parentName || '',
+      parentPhone: initialData?.parentPhone || '',
+      parentEmail: initialData?.parentEmail || '',
+      className: initialData?.className || '',
+      referralSource: initialData?.referralSource || 'Walk-in',
+    });
 
+    setLoginEmail('');
     setPhotoFile(null);
-  }, [open, yearPrefix]);
+  }, [open, yearPrefix, initialData]);
 
   const field =
     'w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-medium text-slate-800 outline-none transition focus:border-blue-400 focus:bg-white focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white';
@@ -134,7 +158,7 @@ export function AddStudentModal({ open, onClose }: AddStudentModalProps) {
         ...formData,
         name: formData.name.trim(),
         parentName: formData.parentName.trim(),
-        rollNo: formData.rollNo || 'â€”',
+        rollNo: formData.rollNo || '—',
         loginEmail: loginEmail.trim().toLowerCase() || undefined,
         referenceName: formData.referenceName.trim() || undefined,
         referencePhone: formData.referencePhone.trim() || undefined,
@@ -144,6 +168,10 @@ export function AddStudentModal({ open, onClose }: AddStudentModalProps) {
           : undefined,
         subjectNames: selectedSubjectNames,
       });
+
+      if (onCreated) {
+        await onCreated(created);
+      }
 
       if (photoFile) {
         const uploaded = await backendClient.uploadStudentPhoto(
@@ -181,7 +209,7 @@ export function AddStudentModal({ open, onClose }: AddStudentModalProps) {
       onClose={onClose}
       size="xl"
       title="Admit New Student"
-      description="Quick enrollment â€” academic details, guardian contact, references, subjects, and fee baseline"
+      description="Quick enrollment — academic details, guardian contact, references, subjects, and fee baseline"
       icon={<UserPlus className="h-5 w-5" />}
       footer={
         <div className="flex w-full flex-col-reverse gap-2 sm:w-auto sm:flex-row sm:items-center sm:justify-end">
@@ -194,7 +222,7 @@ export function AddStudentModal({ open, onClose }: AddStudentModalProps) {
             disabled={saving}
             className="w-full sm:w-auto"
           >
-            {saving ? 'Savingâ€¦' : 'Admit Student'}
+            {saving ? 'Saving…' : 'Admit Student'}
           </Button>
         </div>
       }
